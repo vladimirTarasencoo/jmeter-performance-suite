@@ -1,0 +1,16 @@
+# JMeter outputs
+*.jtl
+*.log
+report-*/
+results-*/
+
+# Env / IDE / OS
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini

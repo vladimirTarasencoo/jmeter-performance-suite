@@ -1,0 +1,7 @@
+{
+  "_comment": "Performance gates checked by scripts/check-thresholds.sh against the JMeter HTML dashboard's statistics.json. Tighten after a baseline run.",
+  "p95_ms": 1500,
+  "p99_ms": 3000,
+  "error_rate_pct": 1.0,
+  "throughput_rps_min": 10
+}

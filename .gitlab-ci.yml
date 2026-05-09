@@ -1,0 +1,26 @@
+# Same pipeline as .github/workflows/perf.yml, runnable on a GitLab Runner.
+# Uses the official JMeter Docker image so no manual install is needed.
+
+image: justb4/jmeter:5.6.3
+
+stages: [perf]
+
+before_script:
+  - apk add --no-cache bash jq curl
+  - export PATH="/jmeter/bin:$PATH"
+  - jmeter --version 2>&1 | tail -3
+  - jq --version
+
+perf:
+  stage: perf
+  script:
+    - bash scripts/run.sh smoke
+    - bash scripts/run.sh load -Jthreads=10 -Jduration=300
+    - bash scripts/check-thresholds.sh report-load
+  artifacts:
+    when: always
+    paths:
+      - report-smoke/
+      - report-load/
+      - results-*.jtl
+    expire_in: 14 days
